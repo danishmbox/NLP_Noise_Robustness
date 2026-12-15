@@ -1,0 +1,161 @@
+{
+  "info": {
+    "_postman_id": "nlp-noise-robustness-gateway-v1",
+    "name": "NLP_Noise_Robustness Backend API Gateway (v1)",
+    "description": "Postman collection for testing the Express API Gateway (http://localhost:4000) and FastAPI Model Inference Server.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:4000" },
+    { "key": "apiKey", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Health & Models",
+      "item": [
+        {
+          "name": "Gateway & Model Server Health",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "X-API-Key", "value": "{{apiKey}}" }],
+            "url": "{{baseUrl}}/api/v1/health"
+          }
+        },
+        {
+          "name": "List 5 Registered Models",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "X-API-Key", "value": "{{apiKey}}" }],
+            "url": "{{baseUrl}}/api/v1/models"
+          }
+        },
+        {
+          "name": "Get Model Loading Status",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "X-API-Key", "value": "{{apiKey}}" }],
+            "url": "{{baseUrl}}/api/v1/models/status"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sentiment Inference",
+      "item": [
+        {
+          "name": "Single Model Predict (MuRIL)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-API-Key", "value": "{{apiKey}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"model_id\": \"muril\",\n  \"text\": \"Ye movie bahut acchi hai\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/sentiment/predict"
+          }
+        },
+        {
+          "name": "Compare All 5 Models",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-API-Key", "value": "{{apiKey}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \"Ye movie bahut acchi hai\",\n  \"model_ids\": [\n    \"classical_baseline\",\n    \"classical_tuned\",\n    \"muril\",\n    \"xlm_roberta\",\n    \"mbert\"\n  ]\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/sentiment/compare"
+          }
+        },
+        {
+          "name": "Clean vs Manual Noisy Comparison",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-API-Key", "value": "{{apiKey}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \"Ye movie bahut acchi hai\",\n  \"noise_mode\": \"manual\",\n  \"noisy_text\": \"Ye movi bohot achi h\",\n  \"model_ids\": [\"classical_baseline\", \"classical_tuned\", \"muril\", \"xlm_roberta\", \"mbert\"],\n  \"expected_sentiment\": \"positive\",\n  \"seed\": 42\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/sentiment/with-noise"
+          }
+        },
+        {
+          "name": "Clean vs Automatic Typo Comparison (15%)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-API-Key", "value": "{{apiKey}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \"Ye movie bahut acchi hai\",\n  \"noise_mode\": \"typo\",\n  \"severity\": 0.15,\n  \"model_ids\": [\"classical_baseline\", \"muril\", \"xlm_roberta\"],\n  \"seed\": 42\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/sentiment/with-noise"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Noise Generation",
+      "item": [
+        {
+          "name": "Generate Typographical Noise",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-API-Key", "value": "{{apiKey}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \"Ye movie bahut acchi hai\",\n  \"noise_type\": \"typo\",\n  \"severity\": 0.10,\n  \"seed\": 42\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/noise/generate"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Research Dashboard",
+      "item": [
+        { "name": "Research Overview", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/research/overview" } },
+        { "name": "Clean Dev Results", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/research/clean-results" } },
+        { "name": "Robustness & Degradation", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/research/robustness" } },
+        { "name": "Per-Class Metrics", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/research/per-class-metrics" } },
+        { "name": "Confusion Matrices", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/research/confusion-matrices" } },
+        { "name": "Hyperparameters", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/research/hyperparameters" } },
+        { "name": "Tuning Results", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/research/tuning" } },
+        { "name": "Research Limitations", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/research/limitations" } }
+      ]
+    },
+    {
+      "name": "Dataset Evaluation",
+      "item": [
+        {
+          "name": "Evaluate Labelled JSON Rows",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-API-Key", "value": "{{apiKey}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rows\": [\n    { \"text\": \"Ye movie bahut acchi hai\", \"sentiment\": \"positive\" },\n    { \"text\": \"Mujhe ye bilkul pasand nahi aayi\", \"sentiment\": \"negative\" },\n    { \"text\": \"Movie kal release hogi\", \"sentiment\": \"neutral\" }\n  ],\n  \"model_ids\": [\"classical_baseline\", \"muril\"],\n  \"noise_mode\": \"typo\",\n  \"severity\": 0.10,\n  \"seed\": 42\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/evaluation/dataset"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Node.js
+node_modules/
+npm-debug.log*
+coverage/
+*.tsbuildinfo
+dist/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.venv311/
+venv/
+.pytest_cache/
+
+# Model Caches & Local Weights
+model-cache/
+*.joblib
+*.pt
+*.bin
+*.safetensors
+*.onnx
+
+# Temporary Uploads & Logs
+tmp/
+logs/
+*.log

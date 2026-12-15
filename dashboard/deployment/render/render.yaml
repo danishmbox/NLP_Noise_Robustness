@@ -1,0 +1,45 @@
+# Render Blueprint for NLP_Noise_Robustness Backend Services
+# Deploy from repository root so dashboard/model-server/Dockerfile can access src/, configs/, and results/.
+# Note: Free-tier instances on Render typically have 512 MB RAM, which is insufficient for transformer inference
+# (MuRIL, XLM-RoBERTa, mBERT). Select an instance plan with >= 2 GB RAM (4 GB recommended) for model-server.
+
+services:
+  - type: web
+    name: nlp-noise-backend
+    runtime: docker
+    dockerfilePath: ./dashboard/backend/Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MODEL_SERVER_URL
+        sync: false
+      - key: MODEL_SERVER_API_KEY
+        sync: false
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
+      - key: REQUEST_TIMEOUT_MS
+        value: "180000"
+
+  - type: web
+    name: nlp-noise-model-server
+    runtime: docker
+    dockerfilePath: ./dashboard/model-server/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: HF_REPO_ID
+        value: danishmbox/nlp-noise-robustness-models
+      - key: HF_TOKEN
+        sync: false
+      - key: MODEL_SERVER_API_KEY
+        sync: false
+      - key: MODEL_DEVICE
+        value: cpu
+      - key: MAX_CACHED_TRANSFORMERS
+        value: "1"
+      - key: MAX_CONCURRENT_INFERENCES
+        value: "1"

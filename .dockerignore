@@ -1,0 +1,40 @@
+# Root Docker ignore for repo-root build contexts (dashboard/backend and dashboard/model-server)
+.git/
+.gitignore
+.env
+.env.*
+dashboard/**/.env
+dashboard/**/.env.*
+!dashboard/**/.env.example
+
+# Virtual environments & caches
+.venv/
+venv/
+dashboard/**/.venv/
+dashboard/**/.venv311/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Node & Frontend build artifacts
+node_modules/
+dashboard/**/node_modules/
+dashboard/frontend/dist/
+dashboard/**/coverage/
+*.tsbuildinfo
+
+# Local model weights & caches (models are fetched securely at runtime via HF_TOKEN)
+model-cache/
+dashboard/model-server/model-cache/
+checkpoints/
+*.joblib
+*.pt
+*.bin
+*.safetensors
+*.onnx
+
+# Raw/processed datasets & notebooks (never bake held-out test data or notebooks into prod images)
+data/
+notebooks/
+*.log

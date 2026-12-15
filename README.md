@@ -54,3 +54,12 @@ python -m venv .venv
 # On Windows PowerShell:
 .venv\Scripts\Activate.ps1
 ```
+
+---
+
+## 🖥️ Research Dashboard Backend
+
+The Node.js + Express API gateway and Python + FastAPI lazy-loading ML inference infrastructure live under [`dashboard/`](dashboard/).
+
+- See [`dashboard/README.md`](dashboard/README.md) for setup, private Hugging Face model integration, API documentation, testing, and deployment instructions.
+

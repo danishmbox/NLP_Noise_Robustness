@@ -1,0 +1,63 @@
+services:
+  model-server:
+    build:
+      context: ..
+      dockerfile: dashboard/model-server/Dockerfile
+    container_name: nlp-noise-model-server
+    ports:
+      - "8000:8000"
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      PORT: "8000"
+      HOST: "0.0.0.0"
+      HF_REPO_ID: ${HF_REPO_ID:-danishmbox/nlp-noise-robustness-models}
+      HF_TOKEN: ${HF_TOKEN:-}
+      HF_REVISION: ${HF_REVISION:-main}
+      HF_CACHE_DIR: /app/dashboard/model-server/model-cache
+      MODEL_SERVER_API_KEY: ${MODEL_SERVER_API_KEY:-}
+      MODEL_DEVICE: ${MODEL_DEVICE:-cpu}
+      MAX_CACHED_TRANSFORMERS: ${MAX_CACHED_TRANSFORMERS:-1}
+      MAX_CONCURRENT_INFERENCES: ${MAX_CONCURRENT_INFERENCES:-1}
+      MODEL_MAX_LENGTH: ${MODEL_MAX_LENGTH:-128}
+      CORS_ALLOWED_ORIGINS: ${MODEL_SERVER_CORS_ORIGINS:-http://backend:4000,http://localhost:4000}
+    volumes:
+      - hf_model_cache:/app/dashboard/model-server/model-cache
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+
+  backend:
+    build:
+      context: ..
+      dockerfile: dashboard/backend/Dockerfile
+    container_name: nlp-noise-backend
+    ports:
+      - "4000:4000"
+    environment:
+      NODE_ENV: ${NODE_ENV:-development}
+      PORT: "4000"
+      HOST: "0.0.0.0"
+      MODEL_SERVER_URL: http://model-server:8000
+      MODEL_SERVER_API_KEY: ${MODEL_SERVER_API_KEY:-}
+      PUBLIC_API_KEY: ${PUBLIC_API_KEY:-}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:5173}
+      REQUEST_TIMEOUT_MS: ${REQUEST_TIMEOUT_MS:-180000}
+      RATE_LIMIT_WINDOW_MS: ${RATE_LIMIT_WINDOW_MS:-60000}
+      RATE_LIMIT_MAX_REQUESTS: ${RATE_LIMIT_MAX_REQUESTS:-30}
+    depends_on:
+      model-server:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:4000/api/v1/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  hf_model_cache:

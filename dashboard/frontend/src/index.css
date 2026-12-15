@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply font-sans antialiased selection:bg-indigo-500/30 selection:text-indigo-200;
+  }
+}
+
+.card-surface {
+  @apply rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-800/90 dark:bg-navy-900/90 dark:shadow-none;
+}
+
+.card-subtle {
+  @apply rounded-lg border border-slate-200/80 bg-slate-50/70 dark:border-slate-800/70 dark:bg-navy-850/70;
+}
+
+.input-control {
+  @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-navy-850 dark:text-slate-100 dark:placeholder:text-slate-500;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition-colors hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-navy-800 dark:text-slate-200 dark:hover:bg-navy-700;
+}

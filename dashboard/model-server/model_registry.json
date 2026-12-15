@@ -1,0 +1,117 @@
+{
+  "schema_version": "1.0.0",
+  "default_hf_repo_id": "danishmbox/nlp-noise-robustness-models",
+  "default_hf_revision": "main",
+  "canonical_label_mapping": {
+    "0": "negative",
+    "1": "neutral",
+    "2": "positive"
+  },
+  "models": [
+    {
+      "model_id": "classical_baseline",
+      "model_name": "Classical Baseline (TF-IDF + LinearSVC)",
+      "architecture": "Word (1,2) + Char_wb (2,5) TF-IDF + LinearSVC (C=1.0)",
+      "model_family": "classical",
+      "artifact_type": "joblib_pipeline",
+      "hf_repo_id": "danishmbox/nlp-noise-robustness-models",
+      "artifact_path": "classical_baseline/classical_baseline_pipeline.joblib",
+      "env_path_override": "MODEL_PATH_CLASSICAL_BASELINE",
+      "local_artifact_path": null,
+      "revision": null,
+      "max_length": null,
+      "score_type": "decision_function",
+      "expected_label_mapping": {
+        "0": "negative",
+        "1": "neutral",
+        "2": "positive"
+      },
+      "enabled": true,
+      "notes": "Original trained scikit-learn Pipeline serialized via joblib. LinearSVC emits raw decision_function margins, not probabilities."
+    },
+    {
+      "model_id": "classical_tuned",
+      "model_name": "Classical Tuned (TF-IDF + LinearSVC)",
+      "architecture": "Word (1,2) + Char_wb (2,5) TF-IDF + LinearSVC (C=0.1, class_weight=None)",
+      "model_family": "classical",
+      "artifact_type": "joblib_pipeline",
+      "hf_repo_id": "danishmbox/nlp-noise-robustness-models",
+      "artifact_path": "classical_tuned/classical_best_tuned_pipeline.joblib",
+      "env_path_override": "MODEL_PATH_CLASSICAL_TUNED",
+      "local_artifact_path": null,
+      "revision": null,
+      "max_length": null,
+      "score_type": "decision_function",
+      "expected_label_mapping": {
+        "0": "negative",
+        "1": "neutral",
+        "2": "positive"
+      },
+      "enabled": true,
+      "notes": "Hyperparameter-tuned scikit-learn Pipeline serialized via joblib. Verify exact artifact filename in private HF repo."
+    },
+    {
+      "model_id": "muril",
+      "model_name": "MuRIL",
+      "architecture": "google/muril-base-cased (Fine-tuned Sequence Classification)",
+      "model_family": "transformer",
+      "artifact_type": "huggingface_checkpoint",
+      "hf_repo_id": "danishmbox/nlp-noise-robustness-models",
+      "artifact_path": "muril",
+      "env_path_override": "MODEL_PATH_MURIL",
+      "local_artifact_path": null,
+      "revision": null,
+      "max_length": 128,
+      "score_type": "probability",
+      "expected_label_mapping": {
+        "0": "negative",
+        "1": "neutral",
+        "2": "positive"
+      },
+      "enabled": true,
+      "notes": "Fine-tuned on SentiMix Hinglish train split (14,000 samples), selected by dev Macro-F1."
+    },
+    {
+      "model_id": "xlm_roberta",
+      "model_name": "XLM-RoBERTa",
+      "architecture": "xlm-roberta-base (Fine-tuned Sequence Classification)",
+      "model_family": "transformer",
+      "artifact_type": "huggingface_checkpoint",
+      "hf_repo_id": "danishmbox/nlp-noise-robustness-models",
+      "artifact_path": "xlm_roberta",
+      "env_path_override": "MODEL_PATH_XLM_ROBERTA",
+      "local_artifact_path": null,
+      "revision": null,
+      "max_length": 128,
+      "score_type": "probability",
+      "expected_label_mapping": {
+        "0": "negative",
+        "1": "neutral",
+        "2": "positive"
+      },
+      "enabled": true,
+      "notes": "Fine-tuned on SentiMix Hinglish train split (14,000 samples), selected by dev Macro-F1."
+    },
+    {
+      "model_id": "mbert",
+      "model_name": "Multilingual BERT (mBERT)",
+      "architecture": "bert-base-multilingual-cased (Fine-tuned Sequence Classification)",
+      "model_family": "transformer",
+      "artifact_type": "huggingface_checkpoint",
+      "hf_repo_id": "danishmbox/nlp-noise-robustness-models",
+      "artifact_path": "mbert",
+      "env_path_override": "MODEL_PATH_MBERT",
+      "local_artifact_path": null,
+      "revision": null,
+      "max_length": 128,
+      "score_type": "probability",
+      "expected_label_mapping": {
+        "0": "negative",
+        "1": "neutral",
+        "2": "positive"
+      },
+      "enabled": true,
+      "notes": "Fine-tuned on SentiMix Hinglish train split (14,000 samples), selected by dev Macro-F1."
+    }
+  ]
+}
