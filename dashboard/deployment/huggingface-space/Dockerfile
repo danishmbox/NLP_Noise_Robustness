@@ -13,7 +13,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     MODEL_DEVICE=cpu \
     MAX_CACHED_TRANSFORMERS=1 \
     MAX_CONCURRENT_INFERENCES=1 \
-    HF_CACHE_DIR=/data/model-cache
+    HF_CACHE_DIR=/home/user/model-cache
 
 WORKDIR /app
 
@@ -35,8 +35,8 @@ COPY dashboard/model-server /app/dashboard/model-server
 
 # Hugging Face Spaces run containers as UID 1000
 RUN useradd -m -u 1000 user && \
-    mkdir -p /data/model-cache && \
-    chown -R user:user /app /data
+    mkdir -p /home/user/model-cache && \
+    chown -R user:user /app /home/user/model-cache
 
 USER user
 WORKDIR /app/dashboard/model-server
