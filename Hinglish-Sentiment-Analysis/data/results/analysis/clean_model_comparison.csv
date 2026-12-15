@@ -1,0 +1,6 @@
+model_name,model_slug,architecture,macro_f1,accuracy,weighted_f1,negative_f1,neutral_f1,positive_f1,best_epoch,experiment_status,evaluation_split,sample_count,source_file
+Original LinearSVC,classical_baseline,"Word (1,2) + Char_wb (2,5) TF-IDF + LinearSVC (C=1.0, unweighted)",0.5915,0.5877,0.5863,0.6316,0.5096,0.6334,N/A (Convex),baseline,dev,3000,results/validation/classical_baseline_val_metrics.json
+Tuned LinearSVC,classical_tuned,"Word (1,2) + Char_wb (2,5) TF-IDF + LinearSVC (C=0.1, unweighted)",0.6244,0.621,0.62,0.6427,0.5471,0.6833,N/A (Convex),tuned (grid winner),dev,3000,results/tuning/classical_tuning_results.csv
+MuRIL,muril,"google/muril-base-cased (LR=2e-5, BS=16, L=128, WD=0.01)",0.6381,0.6333,0.6338,0.6546,0.5603,0.6993,3,baseline,dev,3000,results/validation/muril_val_metrics.json
+XLM-RoBERTa,xlm_roberta,"xlm-roberta-base (LR=2e-5, BS=16, L=128, WD=0.01)",0.6313,0.6283,0.6265,0.6551,0.5482,0.6906,3,baseline,dev,3000,results/validation/xlm_roberta_val_metrics.json
+mBERT,mbert,"bert-base-multilingual-cased (LR=2e-5, BS=16, L=128, WD=0.01)",0.6177,0.6137,0.6141,0.6242,0.5474,0.6815,2,baseline,dev,3000,results/validation/mbert_val_metrics.json

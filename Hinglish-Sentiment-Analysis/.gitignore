@@ -1,0 +1,21 @@
+# Virtual environments & Python caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Local secrets & OS artifacts
+.env
+.streamlit/secrets.toml
+.DS_Store
+Thumbs.db
+
+# Optional large downloaded transformer weights (if fetched locally later)
+models/*_best_checkpoint/
+*.pt
+*.bin
+*.safetensors
+
+# IMPORTANT: Keep classical .joblib pipelines tracked for deployment (~5.18 MB each)
+!models/*.joblib
