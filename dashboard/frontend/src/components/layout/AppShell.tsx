@@ -1,6 +1,6 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { NavLink } from "react-router-dom";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   Activity,
   BarChart3,
@@ -20,7 +20,9 @@ import {
   X,
 } from "lucide-react";
 import { dashboardApi } from "../../services/dashboardApi";
+import { DEMO_ACCESS_STORAGE_KEY, DEMO_AUTH_EVENT } from "../../services/apiClient";
 import { useTheme } from "../../context/ThemeContext";
+import { DemoAccessModal } from "../common/DemoAccessModal";
 
 export interface NavItem {
   to: string;
@@ -45,7 +47,18 @@ const NAV_ITEMS: NavItem[] = [
 export function AppShell({ children }: { children: ReactNode }) {
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [authModalOpen, setAuthModalOpen] = useState(false);
   const { theme, toggleTheme } = useTheme();
+  const queryClient = useQueryClient();
+
+  useEffect(() => {
+    const onAuthRequired = () => {
+      sessionStorage.removeItem(DEMO_ACCESS_STORAGE_KEY);
+      setAuthModalOpen(true);
+    };
+    window.addEventListener(DEMO_AUTH_EVENT, onAuthRequired);
+    return () => window.removeEventListener(DEMO_AUTH_EVENT, onAuthRequired);
+  }, []);
 
   // Lightweight health check on initial load + manual refresh (no expensive polling)
   const { data: health, isError: healthError, isFetching: healthFetching, refetch } = useQuery({
@@ -54,6 +67,12 @@ export function AppShell({ children }: { children: ReactNode }) {
     staleTime: 60_000,
     retry: 1,
   });
+
+  const needsInitialUnlock = Boolean(
+    health?.gateway.demo_auth_required &&
+      typeof window !== "undefined" &&
+      !sessionStorage.getItem(DEMO_ACCESS_STORAGE_KEY)
+  );
 
   const backendUp = Boolean(health && health.status === "ok");
   const modelReady = health?.model_server?.inference_readiness === "ready";
@@ -244,6 +263,14 @@ export function AppShell({ children }: { children: ReactNode }) {
 
         <main className="mx-auto w-full max-w-7xl flex-1 p-4 sm:p-6 lg:p-8">{children}</main>
       </div>
+
+      <DemoAccessModal
+        open={authModalOpen || needsInitialUnlock}
+        onUnlocked={() => {
+          setAuthModalOpen(false);
+          void queryClient.invalidateQueries();
+        }}
+      />
     </div>
   );
 }

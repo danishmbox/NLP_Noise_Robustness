@@ -1,3 +1,5 @@
+const fs = require("fs");
+const path = require("path");
 const express = require("express");
 const cors = require("cors");
 const helmet = require("helmet");
@@ -25,11 +27,21 @@ function createApp(options = {}) {
 
   const app = express();
   app.disable("x-powered-by");
+  app.set("trust proxy", config.TRUST_PROXY);
 
   app.use(requestIdMiddleware);
+  const defaultCsp = helmet.contentSecurityPolicy.getDefaultDirectives();
+  delete defaultCsp["upgrade-insecure-requests"];
   app.use(
     helmet({
       crossOriginResourcePolicy: { policy: "cross-origin" },
+      contentSecurityPolicy: {
+        directives: {
+          ...defaultCsp,
+          "img-src": ["'self'", "data:", "blob:"],
+          "connect-src": ["'self'", "https:", "http://localhost:*", "http://127.0.0.1:*"],
+        },
+      },
     })
   );
 
@@ -77,6 +89,30 @@ function createApp(options = {}) {
   const publicAuth = createPublicAuthMiddleware(config);
 
   app.use("/api/v1", generalLimiter, publicAuth, createV1Router({ client: modelServerClient, config, inferenceLimiter }));
+
+  // Optionally serve production React SPA build from same origin (for Cloudflare Tunnel / single-origin deployment)
+  const indexHtmlPath = path.join(config.frontendDistDir, "index.html");
+  if (config.serveFrontend && fs.existsSync(indexHtmlPath)) {
+    app.use(
+      express.static(config.frontendDistDir, {
+        dotfiles: "deny",
+        index: false,
+        maxAge: "1h",
+      })
+    );
+    app.get("*", (req, res, next) => {
+      if (req.path.startsWith("/api/") || req.path.startsWith("/api-docs")) {
+        return next();
+      }
+      if (req.path.split("/").some((seg) => seg.startsWith("."))) {
+        return next();
+      }
+      if (path.extname(req.path)) {
+        return next();
+      }
+      return res.sendFile(indexHtmlPath);
+    });
+  }
 
   app.use((req, res) => {
     res.status(404).json({

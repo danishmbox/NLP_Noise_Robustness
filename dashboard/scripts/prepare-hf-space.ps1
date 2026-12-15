@@ -1,4 +1,4 @@
-﻿# Stages a clean Hugging Face Docker Space directory (without secrets, venvs, or local caches)
+# Stages a clean Hugging Face Docker Space directory (without secrets, venvs, or local caches)
 param(
     [string]$OutputDir = ".\tmp\hf-space-bundle"
 )

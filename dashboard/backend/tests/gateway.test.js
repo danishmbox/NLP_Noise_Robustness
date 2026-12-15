@@ -19,6 +19,7 @@ function buildTestApp(httpHandler, configOverrides = {}) {
       NODE_ENV: "test",
       MODEL_SERVER_URL: "http://mock-model-server:8000",
       MODEL_SERVER_API_KEY: "internal-secret-1234",
+      PUBLIC_API_KEY: "",
       CORS_ALLOWED_ORIGINS: "http://localhost:5173",
       RATE_LIMIT_WINDOW_MS: "60000",
       RATE_LIMIT_MAX_REQUESTS: "100",
@@ -304,4 +305,42 @@ test("12 & 13 & 14 & 15. Public auth, CORS, rate limiting, and secret redaction"
   // Logger redacts keys
   const logger = createLogger({ level: "info", secrets: ["my-top-secret"] });
   assert.ok(logger);
+});
+
+test("16. Single-origin SERVE_FRONTEND serves SPA fallback routes and blocks dotfiles", async () => {
+  const fs = require("fs");
+  const os = require("os");
+  const path = require("path");
+  const tmpDist = fs.mkdtempSync(path.join(os.tmpdir(), "nlp-spa-dist-"));
+  fs.writeFileSync(path.join(tmpDist, "index.html"), "<!doctype html><html><body>SPA_ROOT</body></html>");
+  fs.writeFileSync(path.join(tmpDist, ".env"), "SECRET=bad");
+
+  try {
+    const { app } = buildTestApp(
+      async () => ({ status: 200, data: { status: "ok", process_status: "alive" }, headers: {} }),
+      {
+        SERVE_FRONTEND: "true",
+        FRONTEND_DIST_DIR: tmpDist,
+        PUBLIC_API_KEY: "demo-pass-123",
+      }
+    );
+
+    // Health stays readable to signal demo_auth_required without leaking secrets
+    const healthRes = await request(app).get("/api/v1/health");
+    assert.equal(healthRes.status, 200);
+    assert.equal(healthRes.body.gateway.demo_auth_required, true);
+
+    // SPA routes serve index.html
+    for (const spaRoute of ["/", "/sentiment", "/playground", "/robustness", "/about"]) {
+      const res = await request(app).get(spaRoute);
+      assert.equal(res.status, 200, `Expected 200 for ${spaRoute}`);
+      assert.match(res.text, /SPA_ROOT/);
+    }
+
+    // Dotfiles must never be served
+    const dotRes = await request(app).get("/.env");
+    assert.equal(dotRes.status, 404);
+  } finally {
+    fs.rmSync(tmpDist, { recursive: true, force: true });
+  }
 });

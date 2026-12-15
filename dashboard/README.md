@@ -190,6 +190,23 @@ npm test
 - Deployment guides: [`docs/deployment.md`](docs/deployment.md) and [`deployment/README.md`](deployment/README.md).
 - Includes Hugging Face Docker Space template, Railway, Render, and **15 December 2026** local/temporary compute fallback options.
 
+### Temporary Public HTTPS Demo (Cloudflare Quick Tunnel — Local Single-Origin)
+
+For a temporary demonstration URL served from your local machine (not permanent cloud hosting — goes offline when stopped):
+
+```powershell
+# Build production frontend (/api/v1), start private FastAPI (127.0.0.1:8000),
+# start secured Express single-origin server (127.0.0.1:4000), and open Quick Tunnel
+.\dashboard\scripts\start-tunnel.ps1
+
+# Stop all temporary deployment processes cleanly
+.\dashboard\scripts\stop-tunnel.ps1
+```
+
+- FastAPI remains private on `127.0.0.1:8000` with `MODEL_SERVER_API_KEY` required.
+- Express (`SERVE_FRONTEND=true`, `TRUST_PROXY=1`) serves the production React `dist/` bundle and `/api/v1/*` from one origin and enables `PUBLIC_API_KEY` demo access protection (`dashboard/backend/.env`).
+- Local 3-service development (`localhost:5173` + `4000` + `8000`) via `start-dev.ps1` remains unchanged.
+
 ## Troubleshooting
 
 - **503 `MODEL_SERVER_UNAVAILABLE`:** Ensure FastAPI is running on `MODEL_SERVER_URL` (use `http://model-server:8000` inside Docker, `http://localhost:8000` locally).

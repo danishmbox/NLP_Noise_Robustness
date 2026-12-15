@@ -196,6 +196,18 @@ export const dashboardApi = {
     return `${API_BASE_URL}/research/confusion-matrices/${encodeURIComponent(modelId)}/image`;
   },
 
+  async fetchConfusionMatrixImageBlob(modelId: ModelId, signal?: AbortSignal): Promise<string> {
+    try {
+      const res = await apiClient.get<Blob>(
+        `/research/confusion-matrices/${encodeURIComponent(modelId)}/image`,
+        { responseType: "blob", signal }
+      );
+      return URL.createObjectURL(res.data);
+    } catch (err) {
+      throw normalizeApiError(err);
+    }
+  },
+
   async getHyperparameters(
     signal?: AbortSignal
   ): Promise<ResearchResponse<HyperparameterRecord[]>> {

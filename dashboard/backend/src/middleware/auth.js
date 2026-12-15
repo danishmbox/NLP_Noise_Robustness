@@ -2,6 +2,11 @@ const crypto = require("crypto");
 
 function createPublicAuthMiddleware(config) {
   return function publicAuthMiddleware(req, res, next) {
+    // Health endpoint remains accessible to report gateway/readiness status (never returns secrets)
+    if (req.method === "GET" && req.path === "/health") {
+      return next();
+    }
+
     const requiredKey = (config.PUBLIC_API_KEY || "").trim();
     if (!requiredKey) {
       return next();

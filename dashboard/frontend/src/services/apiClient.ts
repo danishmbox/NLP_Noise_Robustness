@@ -32,6 +32,9 @@ export class ApiClientError extends Error {
   }
 }
 
+export const DEMO_ACCESS_STORAGE_KEY = "nlp_demo_access_key";
+export const DEMO_AUTH_EVENT = "nlp-demo-auth-required";
+
 export const apiClient = axios.create({
   baseURL: API_BASE_URL,
   timeout: DEFAULT_TIMEOUT_MS,
@@ -39,6 +42,32 @@ export const apiClient = axios.create({
     Accept: "application/json",
   },
 });
+
+apiClient.interceptors.request.use((config) => {
+  try {
+    const key = sessionStorage.getItem(DEMO_ACCESS_STORAGE_KEY);
+    if (key && key.trim()) {
+      config.headers.set("X-API-Key", key.trim());
+    }
+  } catch {
+    // Ignore storage access errors in non-browser test contexts
+  }
+  return config;
+});
+
+apiClient.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error instanceof AxiosError && error.response?.status === 401) {
+      try {
+        window.dispatchEvent(new CustomEvent(DEMO_AUTH_EVENT));
+      } catch {
+        // Ignore in non-DOM contexts
+      }
+    }
+    return Promise.reject(error);
+  }
+);
 
 interface GatewayErrorShape {
   request_id?: string;

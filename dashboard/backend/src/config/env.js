@@ -24,6 +24,10 @@ const envSchema = z.object({
   RATE_LIMIT_WINDOW_MS: z.coerce.number().int().min(1000).default(60000),
   RATE_LIMIT_MAX_REQUESTS: z.coerce.number().int().min(1).default(30),
   INFERENCE_RATE_LIMIT_MAX_REQUESTS: z.coerce.number().int().min(1).default(15),
+
+  SERVE_FRONTEND: z.enum(["true", "false"]).optional().default("false"),
+  FRONTEND_DIST_DIR: z.string().optional().default(""),
+  TRUST_PROXY: z.coerce.number().int().min(0).max(5).default(1),
 });
 
 function loadConfig(overrides = {}) {
@@ -48,6 +52,10 @@ function loadConfig(overrides = {}) {
       .map((s) => s.trim())
       .filter(Boolean),
     maxUploadBytes: Math.floor(cfg.MAX_UPLOAD_SIZE_MB * 1024 * 1024),
+    serveFrontend: cfg.SERVE_FRONTEND === "true",
+    frontendDistDir: cfg.FRONTEND_DIST_DIR.trim()
+      ? path.resolve(cfg.FRONTEND_DIST_DIR.trim())
+      : path.resolve(__dirname, "../../../frontend/dist"),
   };
 }
 

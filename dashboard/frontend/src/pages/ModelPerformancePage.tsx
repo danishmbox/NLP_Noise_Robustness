@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import {
   CartesianGrid,
@@ -25,6 +25,38 @@ import { ConfusionMatrixGrid } from "../components/research/ConfusionMatrixGrid"
 export function ModelPerformancePage() {
   const [selectedModel, setSelectedModel] = useState<ModelId>("muril");
   const [showPngImage, setShowPngImage] = useState(false);
+  const [pngUrl, setPngUrl] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!showPngImage) {
+      setPngUrl((prev) => {
+        if (prev) URL.revokeObjectURL(prev);
+        return null;
+      });
+      return;
+    }
+    const controller = new AbortController();
+    let active = true;
+    dashboardApi
+      .fetchConfusionMatrixImageBlob(selectedModel, controller.signal)
+      .then((blobUrl) => {
+        if (!active) {
+          URL.revokeObjectURL(blobUrl);
+          return;
+        }
+        setPngUrl((prev) => {
+          if (prev) URL.revokeObjectURL(prev);
+          return blobUrl;
+        });
+      })
+      .catch(() => {
+        if (active) setPngUrl(null);
+      });
+    return () => {
+      active = false;
+      controller.abort();
+    };
+  }, [selectedModel, showPngImage]);
 
   const cleanQuery = useQuery({
     queryKey: ["research-clean-results"],
@@ -234,9 +266,9 @@ export function ModelPerformancePage() {
               </button>
             )}
           </div>
-          {showPngImage && cmRecord?.image_available ? (
+          {showPngImage && cmRecord?.image_available && pngUrl ? (
             <img
-              src={dashboardApi.getConfusionMatrixImageUrl(selectedModel)}
+              src={pngUrl}
               alt={`${MODEL_LABELS[selectedModel]} Confusion Matrix`}
               className="mx-auto max-h-80 rounded-lg border border-slate-200 dark:border-slate-800"
             />

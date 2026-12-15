@@ -36,6 +36,33 @@ If permanent cloud ML hosting is unavailable or hits memory/timeout limits on de
 2. Run both services locally using `dashboard/scripts/start-dev.ps1` (or `docker compose up --build` inside `dashboard/`).
 3. Verify `http://localhost:4000/api/v1/health` and warm up models locally before presenting.
 
+## Temporary Public URL via Cloudflare Quick Tunnel (Non-Permanent)
+
+Unlike **Standard Multi-Platform Deployment (Option A)** above—which runs 24/7 on Vercel + Render/Railway + Hugging Face Docker Space without requiring your laptop—a **Cloudflare Quick Tunnel (`*.trycloudflare.com`)** is a **temporary demonstration deployment**:
+
+- Runs locally on your Windows machine using already-cached models (`2.62 GB` in `dashboard/model-server/model-cache/`).
+- Stops immediately when you run `stop-tunnel.ps1`, close the machine, or lose internet connectivity, and generates a new ephemeral `trycloudflare.com` URL on each start.
+- Requires outbound TLS connectivity to `https://api.trycloudflare.com` (some ISPs, VPNs, or firewalls reset/block `api.trycloudflare.com`; switch to a mobile hotspot or permanent cloud hosting if blocked).
+
+### Commands
+
+```powershell
+# Start secured single-origin production server + Quick Tunnel (reuses existing dist/ unless -RebuildFrontend is passed)
+.\dashboard\scripts\start-tunnel.ps1
+
+# Rebuild frontend (/api/v1) and start tunnel
+.\dashboard\scripts\start-tunnel.ps1 -RebuildFrontend
+
+# Stop cloudflared, Express, and FastAPI cleanly
+.\dashboard\scripts\stop-tunnel.ps1
+```
+
+### Security & Architecture Under Quick Tunnel
+
+1. **Private Model Server:** FastAPI binds only to `127.0.0.1:8000`, requires `X-Internal-API-Key` (`MODEL_SERVER_API_KEY`), and is never tunneled directly.
+2. **Single-Origin Express Gateway:** Express binds to `127.0.0.1:4000` with `SERVE_FRONTEND=true`, `TRUST_PROXY=1`, dotfile denial (`404` on `/.env`), rate limiting (`60` req/min general, `15` req/min inference), and `PUBLIC_API_KEY` demonstration passcode protection (`dashboard/backend/.env`).
+3. **Production React Build:** Compiled with `VITE_API_BASE_URL=/api/v1` so remote browsers call the same tunnel origin over HTTPS instead of `localhost:4000`. The UI prompts once per browser session for `PUBLIC_API_KEY` when `gateway.demo_auth_required` is `true`.
+
 ## Temporary Authorized Compute Fallback (Option C)
 
 1. Run `dashboard/model-server/` inside an authorized GPU/CPU environment (e.g., university lab server or authorized cloud VM) with `MODEL_SERVER_API_KEY` enabled.

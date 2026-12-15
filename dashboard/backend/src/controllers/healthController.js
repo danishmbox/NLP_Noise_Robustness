@@ -12,6 +12,7 @@ function createHealthController(client, config) {
             status: "alive",
             environment: config.NODE_ENV,
             version: "1.0.0",
+            demo_auth_required: Boolean((config.PUBLIC_API_KEY || "").trim()),
           },
           model_server: upstream.data,
         });
@@ -23,6 +24,7 @@ function createHealthController(client, config) {
             status: "alive",
             environment: config.NODE_ENV,
             version: "1.0.0",
+            demo_auth_required: Boolean((config.PUBLIC_API_KEY || "").trim()),
           },
           model_server: null,
           error: {

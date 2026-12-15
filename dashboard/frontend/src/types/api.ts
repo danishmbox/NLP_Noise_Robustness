@@ -36,6 +36,7 @@ export interface HealthResponse {
     status: string;
     environment: string;
     version: string;
+    demo_auth_required?: boolean;
   };
   model_server: {
     status: string;
