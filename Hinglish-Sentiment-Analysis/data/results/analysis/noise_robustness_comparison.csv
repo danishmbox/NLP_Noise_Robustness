@@ -1,0 +1,37 @@
+model_name,model_slug,noise_type,severity_pct,macro_f1,clean_macro_f1,absolute_macro_f1_change,relative_degradation_pct,retention_pct,accuracy,artifact_provenance,source_file
+Classical Baseline,classical_baseline,clean,0%,0.5915,0.5915,0.0,0.0,100.0,0.5877,verified on-disk artifact,results/robustness/classical_baseline_robustness_summary.csv
+Classical Baseline,classical_baseline,typo,5%,0.5759,0.5915,0.0156,2.64,97.36,0.571,verified on-disk artifact,results/robustness/classical_baseline_robustness_summary.csv
+Classical Baseline,classical_baseline,typo,10%,0.5537,0.5915,0.0378,6.39,93.61,0.5487,verified on-disk artifact,results/robustness/classical_baseline_robustness_summary.csv
+Classical Baseline,classical_baseline,typo,15%,0.5304,0.5915,0.0611,10.33,89.67,0.5263,verified on-disk artifact,results/robustness/classical_baseline_robustness_summary.csv
+Classical Baseline,classical_baseline,typo,20%,0.5238,0.5915,0.0677,11.45,88.55,0.5223,verified on-disk artifact,results/robustness/classical_baseline_robustness_summary.csv
+Classical Baseline,classical_baseline,transliteration,5%,0.5892,0.5915,0.0023,0.39,99.61,0.5853,verified on-disk artifact,results/robustness/classical_baseline_robustness_summary.csv
+Classical Baseline,classical_baseline,transliteration,10%,0.5833,0.5915,0.0082,1.39,98.61,0.5793,verified on-disk artifact,results/robustness/classical_baseline_robustness_summary.csv
+Classical Baseline,classical_baseline,transliteration,15%,0.5913,0.5915,0.0002,0.03,99.97,0.587,verified on-disk artifact,results/robustness/classical_baseline_robustness_summary.csv
+Classical Baseline,classical_baseline,transliteration,20%,0.5824,0.5915,0.0091,1.54,98.46,0.5783,verified on-disk artifact,results/robustness/classical_baseline_robustness_summary.csv
+MuRIL,muril,clean,0%,0.6377,0.6377,0.0,0.0,100.0,0.633,verified on-disk artifact,results/robustness/muril_robustness_summary.csv
+MuRIL,muril,typo,5%,0.6171,0.6377,0.0206,3.23,96.77,0.6117,verified on-disk artifact,results/robustness/muril_robustness_summary.csv
+MuRIL,muril,typo,10%,0.5948,0.6377,0.0429,6.73,93.27,0.5887,verified on-disk artifact,results/robustness/muril_robustness_summary.csv
+MuRIL,muril,typo,15%,0.569,0.6377,0.0687,10.77,89.23,0.5637,verified on-disk artifact,results/robustness/muril_robustness_summary.csv
+MuRIL,muril,typo,20%,0.5403,0.6377,0.0974,15.27,84.73,0.539,verified on-disk artifact,results/robustness/muril_robustness_summary.csv
+MuRIL,muril,transliteration,5%,0.637,0.6377,0.0007,0.11,99.89,0.6323,verified on-disk artifact,results/robustness/muril_robustness_summary.csv
+MuRIL,muril,transliteration,10%,0.6342,0.6377,0.0035,0.55,99.45,0.6293,verified on-disk artifact,results/robustness/muril_robustness_summary.csv
+MuRIL,muril,transliteration,15%,0.6313,0.6377,0.0064,1.0,99.0,0.6267,verified on-disk artifact,results/robustness/muril_robustness_summary.csv
+MuRIL,muril,transliteration,20%,0.6371,0.6377,0.0006,0.09,99.91,0.6323,verified on-disk artifact,results/robustness/muril_robustness_summary.csv
+XLM-RoBERTa,xlm_roberta,clean,0%,0.6323,0.6323,0.0,0.0,100.0,0.6293,verified on-disk artifact,results/robustness/xlm_roberta_robustness_summary.csv
+XLM-RoBERTa,xlm_roberta,typo,5%,0.6177,0.6323,0.0146,2.31,97.69,0.6147,verified on-disk artifact,results/robustness/xlm_roberta_robustness_summary.csv
+XLM-RoBERTa,xlm_roberta,typo,10%,0.5899,0.6323,0.0424,6.71,93.29,0.587,verified on-disk artifact,results/robustness/xlm_roberta_robustness_summary.csv
+XLM-RoBERTa,xlm_roberta,typo,15%,0.5693,0.6323,0.063,9.96,90.04,0.5663,verified on-disk artifact,results/robustness/xlm_roberta_robustness_summary.csv
+XLM-RoBERTa,xlm_roberta,typo,20%,0.5432,0.6323,0.0891,14.09,85.91,0.5417,verified on-disk artifact,results/robustness/xlm_roberta_robustness_summary.csv
+XLM-RoBERTa,xlm_roberta,transliteration,5%,0.6312,0.6323,0.0011,0.17,99.83,0.628,verified on-disk artifact,results/robustness/xlm_roberta_robustness_summary.csv
+XLM-RoBERTa,xlm_roberta,transliteration,10%,0.6294,0.6323,0.0029,0.46,99.54,0.626,verified on-disk artifact,results/robustness/xlm_roberta_robustness_summary.csv
+XLM-RoBERTa,xlm_roberta,transliteration,15%,0.6346,0.6323,-0.0023,-0.36,100.36,0.6313,verified on-disk artifact,results/robustness/xlm_roberta_robustness_summary.csv
+XLM-RoBERTa,xlm_roberta,transliteration,20%,0.6343,0.6323,-0.002,-0.32,100.32,0.6313,verified on-disk artifact,results/robustness/xlm_roberta_robustness_summary.csv
+mBERT (Historical Reference),mbert,clean,0%,0.6177,0.6177,0.0,0.0,100.0,0.6137,locally verified on-disk artifact (clean),results/validation/mbert_val_metrics.json (clean only; noisy files missing)
+mBERT (Historical Reference),mbert,typo,5%,0.6052,0.6177,0.0125,2.02,97.98,,historical reference value (not independently reproducible from local artifacts; no on-disk noisy evaluation artifacts exist),results/validation/mbert_val_metrics.json (clean only; noisy files missing)
+mBERT (Historical Reference),mbert,typo,10%,0.5793,0.6177,0.0384,6.22,93.78,,historical reference value (not independently reproducible from local artifacts; no on-disk noisy evaluation artifacts exist),results/validation/mbert_val_metrics.json (clean only; noisy files missing)
+mBERT (Historical Reference),mbert,typo,15%,0.5656,0.6177,0.0521,8.43,91.57,,historical reference value (not independently reproducible from local artifacts; no on-disk noisy evaluation artifacts exist),results/validation/mbert_val_metrics.json (clean only; noisy files missing)
+mBERT (Historical Reference),mbert,typo,20%,0.5344,0.6177,0.0833,13.49,86.51,,historical reference value (not independently reproducible from local artifacts; no on-disk noisy evaluation artifacts exist),results/validation/mbert_val_metrics.json (clean only; noisy files missing)
+mBERT (Historical Reference),mbert,transliteration,5%,0.616,0.6177,0.0017,0.28,99.72,,historical reference value (not independently reproducible from local artifacts; no on-disk noisy evaluation artifacts exist),results/validation/mbert_val_metrics.json (clean only; noisy files missing)
+mBERT (Historical Reference),mbert,transliteration,10%,0.6141,0.6177,0.0036,0.58,99.42,,historical reference value (not independently reproducible from local artifacts; no on-disk noisy evaluation artifacts exist),results/validation/mbert_val_metrics.json (clean only; noisy files missing)
+mBERT (Historical Reference),mbert,transliteration,15%,0.6119,0.6177,0.0058,0.94,99.06,,historical reference value (not independently reproducible from local artifacts; no on-disk noisy evaluation artifacts exist),results/validation/mbert_val_metrics.json (clean only; noisy files missing)
+mBERT (Historical Reference),mbert,transliteration,20%,0.6131,0.6177,0.0046,0.74,99.26,,historical reference value (not independently reproducible from local artifacts; no on-disk noisy evaluation artifacts exist),results/validation/mbert_val_metrics.json (clean only; noisy files missing)
